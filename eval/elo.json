@@ -1,0 +1,288 @@
+{
+  "note": "Elo anchored at base_local = 1500, k = 400/ln(10)",
+  "judge_model": "deepseekV4.1 flash",
+  "writing_elo": {
+    "v1a": 1783.6,
+    "v1b": 1625.9,
+    "base_local": 1500.0,
+    "v1c": 1534.9,
+    "v1d": 1350.7
+  },
+  "rp_elo": {
+    "v1a": 1643.3,
+    "v1b": 1591.7,
+    "base_local": 1500.0,
+    "v1c": 1531.7,
+    "v1d": 1547.5
+  },
+  "chinese_composite_equal": {
+    "weights": {
+      "writing": 0.25,
+      "chinese_knowledge": 0.25,
+      "chinese_logic": 0.25,
+      "chinese_rp": 0.25
+    },
+    "elo": {
+      "v1a": 1537.0,
+      "v1b": 1480.5,
+      "base_local": 1500.0,
+      "v1c": 1440.4,
+      "v1d": 1406.3
+    },
+    "ci95": {
+      "v1a": {
+        "mean": 1536.8,
+        "lo": 1515.5,
+        "hi": 1557.1,
+        "sd": 10.5
+      },
+      "v1b": {
+        "mean": 1479.9,
+        "lo": 1458.8,
+        "hi": 1500.4,
+        "sd": 10.4
+      },
+      "base_local": {
+        "mean": 1501.2,
+        "lo": 1471.6,
+        "hi": 1529.0,
+        "sd": 14.5
+      },
+      "v1c": {
+        "mean": 1440.2,
+        "lo": 1416.7,
+        "hi": 1462.6,
+        "sd": 11.7
+      },
+      "v1d": {
+        "mean": 1406.0,
+        "lo": 1383.7,
+        "hi": 1428.4,
+        "sd": 11.4
+      }
+    },
+    "win_matrix": {
+      "v1a": {
+        "v1a": 0.5,
+        "v1b": 0.581,
+        "base_local": 0.553,
+        "v1c": 0.636,
+        "v1d": 0.68
+      },
+      "v1b": {
+        "v1a": 0.419,
+        "v1b": 0.5,
+        "base_local": 0.472,
+        "v1c": 0.557,
+        "v1d": 0.605
+      },
+      "base_local": {
+        "v1a": 0.447,
+        "v1b": 0.528,
+        "base_local": 0.5,
+        "v1c": 0.585,
+        "v1d": 0.632
+      },
+      "v1c": {
+        "v1a": 0.364,
+        "v1b": 0.443,
+        "base_local": 0.415,
+        "v1c": 0.5,
+        "v1d": 0.549
+      },
+      "v1d": {
+        "v1a": 0.32,
+        "v1b": 0.395,
+        "base_local": 0.368,
+        "v1c": 0.451,
+        "v1d": 0.5
+      }
+    },
+    "n_questions": {
+      "writing": 40,
+      "chinese_knowledge": 60,
+      "chinese_logic": 50,
+      "chinese_rp": 30
+    }
+  },
+  "chinese_composite_lit_rp": {
+    "weights": {
+      "writing": 0.35,
+      "chinese_knowledge": 0.15,
+      "chinese_logic": 0.15,
+      "chinese_rp": 0.35
+    },
+    "elo": {
+      "v1a": 1598.6,
+      "v1b": 1528.3,
+      "base_local": 1500.0,
+      "v1c": 1476.2,
+      "v1d": 1427.4
+    },
+    "ci95": {
+      "v1a": {
+        "mean": 1598.9,
+        "lo": 1569.4,
+        "hi": 1628.6,
+        "sd": 15.3
+      },
+      "v1b": {
+        "mean": 1528.6,
+        "lo": 1499.6,
+        "hi": 1556.0,
+        "sd": 14.2
+      },
+      "base_local": {
+        "mean": 1500.2,
+        "lo": 1462.9,
+        "hi": 1536.0,
+        "sd": 18.6
+      },
+      "v1c": {
+        "mean": 1475.9,
+        "lo": 1444.7,
+        "hi": 1507.6,
+        "sd": 16.2
+      },
+      "v1d": {
+        "mean": 1427.0,
+        "lo": 1394.0,
+        "hi": 1460.0,
+        "sd": 16.1
+      }
+    },
+    "win_matrix": {
+      "v1a": {
+        "v1a": 0.5,
+        "v1b": 0.6,
+        "base_local": 0.638,
+        "v1c": 0.669,
+        "v1d": 0.728
+      },
+      "v1b": {
+        "v1a": 0.4,
+        "v1b": 0.5,
+        "base_local": 0.541,
+        "v1c": 0.574,
+        "v1d": 0.641
+      },
+      "base_local": {
+        "v1a": 0.362,
+        "v1b": 0.459,
+        "base_local": 0.5,
+        "v1c": 0.534,
+        "v1d": 0.603
+      },
+      "v1c": {
+        "v1a": 0.331,
+        "v1b": 0.426,
+        "base_local": 0.466,
+        "v1c": 0.5,
+        "v1d": 0.57
+      },
+      "v1d": {
+        "v1a": 0.272,
+        "v1b": 0.359,
+        "base_local": 0.397,
+        "v1c": 0.43,
+        "v1d": 0.5
+      }
+    },
+    "n_questions": {
+      "writing": 40,
+      "chinese_knowledge": 60,
+      "chinese_logic": 50,
+      "chinese_rp": 30
+    }
+  },
+  "chinese_composite_three_dim": {
+    "weights": {
+      "chinese_knowledge": 0.3333333333333333,
+      "chinese_logic": 0.3333333333333333,
+      "chinese_rp": 0.3333333333333333
+    },
+    "elo": {
+      "v1a": 1472.6,
+      "v1b": 1438.5,
+      "base_local": 1500.0,
+      "v1c": 1411.0,
+      "v1d": 1415.8
+    },
+    "ci95": {
+      "v1a": {
+        "mean": 1472.5,
+        "lo": 1449.0,
+        "hi": 1495.9,
+        "sd": 11.9
+      },
+      "v1b": {
+        "mean": 1438.6,
+        "lo": 1416.4,
+        "hi": 1461.1,
+        "sd": 11.6
+      },
+      "base_local": {
+        "mean": 1499.8,
+        "lo": 1470.9,
+        "hi": 1531.7,
+        "sd": 15.4
+      },
+      "v1c": {
+        "mean": 1411.6,
+        "lo": 1387.6,
+        "hi": 1435.6,
+        "sd": 12.3
+      },
+      "v1d": {
+        "mean": 1415.4,
+        "lo": 1391.0,
+        "hi": 1438.4,
+        "sd": 12.5
+      }
+    },
+    "win_matrix": {
+      "v1a": {
+        "v1a": 0.5,
+        "v1b": 0.549,
+        "base_local": 0.461,
+        "v1c": 0.588,
+        "v1d": 0.581
+      },
+      "v1b": {
+        "v1a": 0.451,
+        "v1b": 0.5,
+        "base_local": 0.412,
+        "v1c": 0.54,
+        "v1d": 0.533
+      },
+      "base_local": {
+        "v1a": 0.539,
+        "v1b": 0.588,
+        "base_local": 0.5,
+        "v1c": 0.625,
+        "v1d": 0.619
+      },
+      "v1c": {
+        "v1a": 0.412,
+        "v1b": 0.46,
+        "base_local": 0.375,
+        "v1c": 0.5,
+        "v1d": 0.493
+      },
+      "v1d": {
+        "v1a": 0.419,
+        "v1b": 0.467,
+        "base_local": 0.381,
+        "v1c": 0.507,
+        "v1d": 0.5
+      }
+    },
+    "n_questions": {
+      "chinese_knowledge": 60,
+      "chinese_logic": 50,
+      "chinese_rp": 30
+    }
+  },
+  "bootstrap": 1000,
+  "seed": 20261123
+}
