@@ -1,0 +1,17 @@
+Qwen3.8-Flash-Next-ZH-Writing-RP
+
+This repository (scripts, modified templates/chat_template.jinja, masks, evaluation
+reports, and documentation) and all companion derived model weights on Hugging Face
+and ModelScope are uniformly governed by the Qwen Community License 1.0 (full verbatim
+text in LICENSE).
+
+Upstream Attribution:
+- Base Model: Qwen/Qwen3.8-Flash-Next (Copyright (c) 2026 Qwen, Qwen Community License 1.0)
+- Non-Expert Patch: huihui-ai abliterated-v2 patch applied to 96 non-expert tensors
+
+Key Upstream License Terms (see LICENSE for exact legal language):
+- All copies and derivative works must include the Qwen copyright and permission notice.
+- Commercial Model-as-a-Service (MaaS) or commercial AI Work Assistant products require
+  a separate license from Qwen.
+- Commercial products exceeding 100M MAU or US$20M monthly revenue must prominently
+  display the model name.

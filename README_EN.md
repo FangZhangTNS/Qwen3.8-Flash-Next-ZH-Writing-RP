@@ -59,16 +59,16 @@ Full protocol, 95% bootstrap CIs, win matrices, and failure analysis: [docs/BENC
 | `K128-IQ4_XS` | 15.23 GiB | 2,679.7 | 76.3 / 94.3 | 96.6% | 15.3 / 18.9 GiB |
 | `K128-IQ3_S` | 13.33 GiB | 2,690.4 | 87.4 / 99.9 | 97.4% | 15.3 / 16.8 GiB |
 
-### Simulated Consumer PC Caps (Recommended Tiers >= 33 t/s, >= 92% VRAM+RAM Expert Residency)
+### Simulated Consumer PC Caps (Strict 100% Zero-Disk-Spill: 0 GiB Experts on Disk, >= 34 t/s)
 
-| Target Profile* | Recommended Tier | Resident Experts (VRAM + RAM) | 4K Prefill (t/s) | Decode T=0.7 / T=0.0 (t/s) | Peak VRAM / WS |
+| Target Profile* | Recommended Tier | Resident Experts (VRAM + Page-Locked RAM) | 4K Prefill (t/s) | Decode T=0.7 / T=0.0 (t/s) | Peak VRAM / Process WS |
 | --- | --- | --- | ---: | ---: | ---: |
-| Sim 32G+16G | `K192-IQ4_XS` | 7.7 + 13.8 GiB (`res20k`) / 5.1 + 18.9 GiB (`grow`) | 1,550.0 | 43.9–47.2 / 57.2–62.9 | 14.6–15.2 / 20.4–21.7 GiB |
-| Sim 32G+12G | `K192-IQ3_S` | 4.46 + 14.01 GiB (92.4%) | 1,593.8 | 43.1 / 53.2 | 11.9 / 20.8 GiB |
-| Sim 32G+8G | `K128-IQ4_XS` | 0.89 + 13.99 GiB (97.7%) | 996.7 | 33.5 / 40.7 | 8.4 / 18.8 GiB |
-| Sim 24G+8G (clean) | `K128-IQ3_S` | 0.95 + 11.36 GiB (92.3%) | 1,414.1 | 33.0 / 42.6 | 8.5 / 16.7 GiB |
+| Sim 32G+16G | `K192-IQ4_XS` | `5.11 + 18.93 GiB` (100%, 0 spill) | 1,119.8 | 47.2 / 57.2 | 14.6 / 21.7 GiB |
+| Sim 32G+12G | `K192-IQ3_S` | `4.46 + 17.33 GiB` (100%, 0 spill) | 1,827.4 | 45.0 / 60.8 | 11.7 / 20.0 GiB |
+| Sim 32G+8G | `K128-IQ4_XS` | `0.89 + 14.90 GiB` (100%, 0 spill) | 1,037.7 | 36.2 / 40.0 | 8.2 / 17.6 GiB |
+| Sim 24G+8G | `K128-IQ3_S` | `0.95 + 12.99 GiB` (100%, 0 spill) | 1,340.5 | 34.4 / 45.1 | 8.2 / 15.8 GiB |
 
-\* Simulated memory caps run on an RTX 5070 Ti (16 GB) + 47 GB RAM host via `--vram-reserve-mib` and `--ram-keep-gib`; actual older 8–12 GB GPUs scale down with lower VRAM/PCIe bandwidth. Spilling >= 4 GiB of cold experts to NVMe (e.g., fitting 20 GiB `K192-IQ3_S` on 32G+8G at 16.9–19.9 t/s, or running 24G+8G with only 8.5 GiB free RAM at 16.3–18.5 t/s) halves decode speed and is not recommended.
+\* Recommended tiers enforce strict 100% VRAM + page-locked RAM expert residency (0 GiB expert spill to NVMe). Simulated VRAM caps were tested on an RTX 5070 Ti (16 GB) + 47 GB RAM host; actual older 8–12 GB GPUs scale down with lower VRAM/PCIe bandwidth. Spilling cold experts to NVMe (e.g., `K192-IQ3_S` on 32G+8G at 16.9–19.9 t/s, or 24G+8G without freeing background RAM at 16.3–18.5 t/s) halves decode speed and is excluded from recommendations.
 
 ## 5. Reproduction Commands
 
@@ -97,4 +97,4 @@ python scripts/audit_release_safetensors.py
 ## 6. V2 Roadmap & License
 
 - **V2 (Planned)**: Separate Chinese and English 4-tier GGUF tracks calibrated for four-dimension balance (**Writing > RP > World Knowledge > Logical Reasoning**), Super Experts protection, per-tier native imatrix, GGUF metadata template fix, and dual Strata + `llama.cpp` verification. Optional stretch goal (best-effort, not guaranteed): preserve minimal tool-calling / basic shell tool-loop capability strictly for web search (e.g., Serper) and reading fetched web pages, without targeting coding or general multi-tool agent workflows.
-- **License**: Scripts and documentation are licensed under Apache 2.0 (`LICENSE`). Derived weights originate from `Qwen/Qwen3.8-Flash-Next` (Qwen Community License 1.0) with the `huihui-ai` abliterated-v2 non-expert patch.
+- **License**: This entire repository (scripts, modified `templates/chat_template.jinja`, masks, reports, and documentation) and all derived model weights originate from `Qwen/Qwen3.8-Flash-Next` (with the `huihui-ai` abliterated-v2 non-expert patch) and are uniformly governed by **`Qwen Community License 1.0`** (verbatim text in [LICENSE](LICENSE); attribution in [NOTICE](NOTICE)). Note that `Qwen Community License 1.0` requires retaining the full copyright/license notice on all copies and requires a separate Qwen license for commercial MaaS or commercial AI Work Assistant products.
