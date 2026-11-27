@@ -1,4 +1,4 @@
-# Qwen3.8-Flash-Next-Prune
+# Qwen3.8-Flash-Next-ZH-Writing-RP
 
 > [English Technical Overview (README_EN.md)](README_EN.md) | [盲评报告 (ZH)](docs/BENCHMARK_REPORT_ZH.md) | [Blind Benchmark Report (EN)](docs/BENCHMARK_REPORT.md)
 
@@ -16,15 +16,15 @@
 请帮我在这台电脑上本地部署 Qwen3.8-Flash-Next-ZH-Writing-RP 模型，严格按以下步骤执行：
 
 1. 先查官方最新文档：
-   - 读取 https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-Prune （重点看 README.md 的硬件选型表、Strata 8-12G 与 16G+ 显存启动参数差异和已知局限）。
+   - 读取 https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP （重点看 README.md 的硬件选型表、Strata 8-12G 与 16G+ 显存启动参数差异和已知局限）。
    - 读取 https://github.com/Niko1221/Strata 核对最新版 Strata 桌面端 App 与引擎安装方式。
 2. 先检测我本机硬件配置，再给推荐方案：
    - 检测操作系统、CPU、总内存与当前可用内存、显卡型号与显存、以及最快 NVMe 固态硬盘剩余空间。
 3. 按配置从 Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF 选出最适合我的一档：
    - 48G+ 内存 + 16G+ 显存（或 32G+16G）：推荐 K192-IQ4_XS（52.55 GiB）或 K192-IQ3_S（49.31 GiB）
    - 32G 内存 + 12G 显存：推荐 K192-IQ3_S（49.31 GiB）
-   - 32G 内存 + 8G 显存：首选 K128-IQ4_XS（44.90 GiB，几乎全驻内存速度约 33-41 t/s），追求更高文笔可选 K192-IQ3_S（49.31 GiB，少量冷专家读固态速度约 17-20 t/s）
-   - 24G 内存 + 8G 显存：推荐 K128-IQ3_S（42.61 GiB，纯中文酒馆 RP 兜底档）
+   - 32G 内存 + 8G 显存：推荐 K128-IQ4_XS（44.90 GiB，97.7% 专家常驻内存+显存，实测 33.5-40.7 t/s；不要硬塞 K192-IQ3_S 否则冷专家溢出读盘掉到 <20 t/s）
+   - 24G 内存 + 8G 显存：推荐 K128-IQ3_S（42.61 GiB，清后台腾出 ≥12G 内存可稳跑 33.0-42.6 t/s，纯中文酒馆 RP 兜底档）
    - 补充：如果我机器有 64G+ 内存、大显存或 Mac 统一内存，也告知我这套标准 GGUF 可以直接用 llama.cpp / LM Studio / koboldcpp 加载（附仓库 templates/chat_template.jinja）。
 4. 列出以下全部三个渠道的直链和对应 SHA-256 校验值（**明确提醒：国内用户优先走国内直连/镜像站，首选魔搭 ModelScope，次选 HF-Mirror，免梯子且不消耗代理流量；仅海外网络或大流量代理再选 Hugging Face 官方源**），然后给我提供两个明确选项并等我确认（大文件约 42–53 GiB，未经确认不要直接开下）：
    - 魔搭 ModelScope（国内首选，免梯子直连）：https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF
@@ -87,32 +87,42 @@ V1 使用 **86.6% 中文文学/RP 思考链（CoT）+ 13.4% 双语理工/百科 
 | 档位 | 文件名 | 保留专家 | 总大小 | 专家段 | PLE 段 | 推荐 Windows + Strata 配置（262K，`k8v4`） |
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | `v1a` | `Qwen3.8-Flash-Next-ZH-Writing-RP-K192-IQ4_XS.gguf` | 192（剪 62.5%） | 52.55 GiB | 22.85 GiB | 26.84 GiB | **48G+16G** / **32G+16G** / **32G+24G**（旗舰画质 Q4） |
-| `v1b` | `Qwen3.8-Flash-Next-ZH-Writing-RP-K192-IQ3_S.gguf` | 192（剪 62.5%） | 49.31 GiB | 20.00 GiB | 26.84 GiB | **32G+12G** / **32G+16G**（32G+8G 可跑，约 5G 冷专家读固态） |
-| `v1c` | `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-IQ4_XS.gguf` | 128（剪 75.0%） | 44.90 GiB | 15.23 GiB | 26.84 GiB | **32G+8G** 甜点（97.7% 专家常驻内存+显存，33–41 t/s） |
-| `v1d` | `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-IQ3_S.gguf` | 128（剪 75.0%） | 42.61 GiB | 13.33 GiB | 26.84 GiB | **24G+8G** 极限酒馆 RP 兜底档（写作质量下跌明显） |
+| `v1b` | `Qwen3.8-Flash-Next-ZH-Writing-RP-K192-IQ3_S.gguf` | 192（剪 62.5%） | 49.31 GiB | 20.00 GiB | 26.84 GiB | **32G+12G** / **32G+16G**（不建议硬塞 32G+8G，会读盘掉速） |
+| `v1c` | `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-IQ4_XS.gguf` | 128（剪 75.0%） | 44.90 GiB | 15.23 GiB | 26.84 GiB | **32G+8G** 甜点（97.7% 专家常驻内存+显存，33.5–40.7 t/s） |
+| `v1d` | `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-IQ3_S.gguf` | 128（剪 75.0%） | 42.61 GiB | 13.33 GiB | 26.84 GiB | **24G+8G** 极限酒馆 RP 兜底档（清后台 33.0–42.6 t/s） |
 | 视觉 | `mmproj-Qwen3.8-Flash-Next-BF16.gguf` | — | 0.85 GiB | — | — | 可选多模态视觉投影器 |
 
 > **为什么 V1 的 Q4 档选用 `IQ4_XS` 而非 `Q4_K_M`**：实测确认 Strata 0.1.63 为 `IQ4_XS`（gate/up）+ `IQ4_NL`（down）编译了完整的 512 槽融合预填充 CUDA 内核（`STRATA_PF_FUSED=1`），与 `IQ3_S` 同级；而 `Q4_K + IQ4_NL` 会回退到慢速非融合路径，导致 4K 预填充慢 8 倍（`308.7 t/s` -> **`2,455.5 t/s`**）。此外 `K128-IQ4_XS` 与 `K128-IQ3_S` 均采用剪枝后原生 imatrix（`v3_k128_native_imx.gguf`）校准。
 
 ---
 
-## Windows + Strata 0.1.63 实测速度表（262K 上下文）
+## Windows + Strata 0.1.63 实测速度表（262K 上下文，全部推荐档 ≥ 33 t/s）
 
-全部 9 组数据均在 Windows 11 + **Strata 0.1.63** 下实测：NVMe 固态 `--ple-io direct`、`--max-context 262144 --kv k8v4`、开启 512 专家 MTP（`--spec 4 --spec-min-p 0.5 --coupled-draft --mtp-q4 all --mtp-hnorm stream`），采用 Strata 官方 4,053 token 提示词测试预填充：
+全部数据均在 Windows 11 + **Strata 0.1.63** 下实测：NVMe 固态 `--ple-io direct`、`--max-context 262144 --kv k8v4`、开启 512 专家 MTP（`--spec 4 --spec-min-p 0.5 --coupled-draft --mtp-q4 all --mtp-hnorm stream`），采用 Strata 官方 4,053 token 提示词测试预填充。
 
-| 档位 | 配置档 | 驻留与 KV 模式 | 4K 预填充 (t/s) | 生成 T=0.7 (t/s) | 生成 T=0.0 (t/s) | 显存命中率 | 峰值显存 | 进程工作集 |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `K192-IQ4_XS` | 原生 47G + 16G | 原生 Arena + `--kv-grow` | **2,455.5** | **74.4** | **86.6** | 93.0% | 15.2 GiB | 25.3 GiB |
-| `K192-IQ3_S` | 原生 47G + 16G | 原生 Arena + `--kv-grow` | **2,502.2** | **83.5** | **86.9** | 94.0% | 15.2 GiB | 23.1 GiB |
-| `K128-IQ4_XS` | 原生 47G + 16G | 原生 Arena + `--kv-grow` | **2,679.7** | **76.3** | **94.3** | 96.6% | 15.3 GiB | 18.9 GiB |
-| `K128-IQ3_S` | 原生 47G + 16G | 原生 Arena + `--kv-grow` | **2,690.4** | **87.4** | **99.9** | 97.4% | 15.3 GiB | 16.8 GiB |
-| `K192-IQ4_XS` | 模拟 32G + 16G | Resident + `--kv-resident 20480` | **1,550.0** | **43.9** | **62.9** | 93.1% | 15.2 GiB | 20.4 GiB |
-| `K192-IQ3_S` | 模拟 32G + 12G | Resident + `--kv-resident 20480` | **1,593.8** | **43.1** | **53.2** | 85.6% | 11.9 GiB | 20.8 GiB |
-| `K128-IQ4_XS` | 模拟 32G + 8G | Resident + `--kv-resident 20480` | **996.7** | **33.5** | **40.7** | 48.1% | 8.4 GiB | 18.8 GiB |
-| `K192-IQ3_S` | 模拟 32G + 8G | Resident + `--kv-resident 20480` | **1,238.6** | **16.9** | **19.9** | 48.0% | 8.4 GiB | 23.1 GiB |
-| `K128-IQ3_S` | 模拟 24G + 8G | Resident + `--kv-resident 20480` | **1,311.8** | **10.2** | **11.9** | 48.8% | 8.5 GiB | 16.2 GiB |
+### 1. 同硬件四档横向对比（原生 47G 内存 + 16G 显存，Arena + `--kv-grow`）
 
-> **测试硬件说明**：模拟档（`32G+16G`、`32G+12G`、`32G+8G`、`24G+8G`）在 RTX 5070 Ti（16 GB）+ 47 GB 内存宿主机上，通过 Strata 的 `--vram-reserve-mib` 与 `--resident-experts-keep-free` 限制显存/内存容量测得，可真实反映专家缓存槽位数与内存/NVMe 溢出行为；但真实 8 GB / 12 GB 显卡（如 RTX 4060 / 4070 / 3060）显存带宽与 PCIe 吞吐更低，实际速度会按卡本身带宽等比下降。
+同一硬件下，**模型越小速度越快**：
+
+| 档位 | 专家段体积 | 4K 预填充 (t/s) | 生成 T=0.7 (t/s) | 生成 T=0.0 (t/s) | 显存命中率 | 峰值显存 | 进程工作集 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `K192-IQ4_XS` | 22.85 GiB | **2,455.5** | **74.4** | **86.6** | 93.0% | 15.2 GiB | 25.3 GiB |
+| `K192-IQ3_S` | 20.00 GiB | **2,502.2** | **83.5** | **86.9** | 94.0% | 15.2 GiB | 23.1 GiB |
+| `K128-IQ4_XS` | 15.23 GiB | **2,679.7** | **76.3** | **94.3** | 96.6% | 15.3 GiB | 18.9 GiB |
+| `K128-IQ3_S` | 13.33 GiB | **2,690.4** | **87.4** | **99.9** | 97.4% | 15.3 GiB | 16.8 GiB |
+
+### 2. 主流消费级硬件分档实测（模拟内存/显存上限*，全部推荐档 ≥ 33 t/s）
+
+| 目标配置档 | 推荐档位 | 驻留与 KV 模式 | 实际驻留（VRAM + RAM） | 4K 预填充 (t/s) | 生成 T=0.7 (t/s) | 生成 T=0.0 (t/s) | 峰值显存 / 工作集 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 32G + 16G | `K192-IQ4_XS` | Resident + `res20k` / `grow` | 7.7G + 13.8G / 5.1G + 18.9G | **1,550.0** | **43.9–47.2** | **57.2–62.9** | 14.6–15.2 / 20.4–21.7 GiB |
+| 32G + 12G | `K192-IQ3_S` | Resident + `--kv-resident 20480` | 4.46G + 14.01G（92.4%） | **1,593.8** | **43.1** | **53.2** | 11.9 / 20.8 GiB |
+| 32G + 8G | `K128-IQ4_XS` | Resident + `--kv-resident 20480` | 0.89G + 13.99G（97.7%） | **996.7** | **33.5** | **40.7** | 8.4 / 18.8 GiB |
+| 24G + 8G（清后台） | `K128-IQ3_S` | Resident + `--kv-resident 20480` | 0.95G + 11.36G（92.3%） | **1,414.1** | **33.0** | **42.6** | 8.5 / 16.7 GiB |
+
+> **防掉速硬规则（避免掉到 <20 t/s）**：只要显存 + 锁页内存能装下 **≥ 92%** 的专家段，8G 显存也能稳跑 **33–43 t/s**；一旦超容把 4–5 GiB 冷专家溢出到 NVMe 盘（如 32G+8G 硬塞 20G 专家的 `K192-IQ3_S` 仅 **16.9–19.9 t/s**，或 24G+8G 未关浏览器导致仅分到 8.5G 专家内存时跌至 **16.3–18.5 t/s**），吐字速度会直接腰斩。请务必按上表对号入座，24G 机启动前关掉占用内存的大程序。
+>
+> \* **测试硬件说明**：模拟档在 RTX 5070 Ti（16 GB）+ 47 GB 内存宿主机上，通过 Strata 的 `--vram-reserve-mib` 与 `--ram-keep-gib` 限制显存/内存容量测得，可真实反映专家缓存槽位数与内存/NVMe 溢出边界；真实老款 8 GB / 12 GB 显卡（如 RTX 4060 / 4070 / 3060）显存带宽与 PCIe 吞吐更低，实际速度会按显卡带宽等比下浮。
 
 ---
 

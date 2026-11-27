@@ -1,4 +1,4 @@
-# Qwen3.8-Flash-Next-Prune (English Technical Overview)
+# Qwen3.8-Flash-Next-ZH-Writing-RP (English Technical Overview)
 
 > [中文主页与部署指南 (README.md)](README.md) | [Blind Benchmark Report (EN)](docs/BENCHMARK_REPORT.md) | [盲评报告 (ZH)](docs/BENCHMARK_REPORT_ZH.md)
 
@@ -50,19 +50,25 @@ Full protocol, 95% bootstrap CIs, win matrices, and failure analysis: [docs/BENC
 
 ## 4. Strata 0.1.63 Throughput Measurements (Windows 11, 262K Context, `k8v4`, 512-Expert MTP)
 
-| Tier | Profile | Mode | 4K Prefill (t/s) | Decode T=0.7 / T=0.0 (t/s) | VRAM Hit | Peak VRAM / WS |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| `K192-IQ4_XS` | Native 47G+16G | Arena + `--kv-grow` | 2,455.5 | 74.4 / 86.6 | 93.0% | 15.2 / 25.3 GiB |
-| `K192-IQ3_S` | Native 47G+16G | Arena + `--kv-grow` | 2,502.2 | 83.5 / 86.9 | 94.0% | 15.2 / 23.1 GiB |
-| `K128-IQ4_XS` | Native 47G+16G | Arena + `--kv-grow` | 2,679.7 | 76.3 / 94.3 | 96.6% | 15.3 / 18.9 GiB |
-| `K128-IQ3_S` | Native 47G+16G | Arena + `--kv-grow` | 2,690.4 | 87.4 / 99.9 | 97.4% | 15.3 / 16.8 GiB |
-| `K192-IQ4_XS` | Sim 32G+16G* | Resident + `--kv-resident 20480` | 1,550.0 | 43.9 / 62.9 | 93.1% | 15.2 / 20.4 GiB |
-| `K192-IQ3_S` | Sim 32G+12G* | Resident + `--kv-resident 20480` | 1,593.8 | 43.1 / 53.2 | 85.6% | 11.9 / 20.8 GiB |
-| `K128-IQ4_XS` | Sim 32G+8G* | Resident + `--kv-resident 20480` | 996.7 | 33.5 / 40.7 | 48.1% | 8.4 / 18.8 GiB |
-| `K192-IQ3_S` | Sim 32G+8G* | Resident + `--kv-resident 20480` | 1,238.6 | 16.9 / 19.9 | 48.0% | 8.4 / 23.1 GiB |
-| `K128-IQ3_S` | Sim 24G+8G* | Resident + `--kv-resident 20480` | 1,311.8 | 10.2 / 11.9 | 48.8% | 8.5 / 16.2 GiB |
+### Same-Hardware Scaling (Native 47 GB RAM + 16 GB VRAM, Arena + `--kv-grow`)
 
-\* Simulated memory caps run on an RTX 5070 Ti (16 GB) + 47 GB RAM host via `--vram-reserve-mib` and `--resident-experts-keep-free`; actual older 8–12 GB GPUs scale down with lower VRAM/PCIe bandwidth.
+| Tier | Expert Segment | 4K Prefill (t/s) | Decode T=0.7 / T=0.0 (t/s) | VRAM Hit | Peak VRAM / WS |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `K192-IQ4_XS` | 22.85 GiB | 2,455.5 | 74.4 / 86.6 | 93.0% | 15.2 / 25.3 GiB |
+| `K192-IQ3_S` | 20.00 GiB | 2,502.2 | 83.5 / 86.9 | 94.0% | 15.2 / 23.1 GiB |
+| `K128-IQ4_XS` | 15.23 GiB | 2,679.7 | 76.3 / 94.3 | 96.6% | 15.3 / 18.9 GiB |
+| `K128-IQ3_S` | 13.33 GiB | 2,690.4 | 87.4 / 99.9 | 97.4% | 15.3 / 16.8 GiB |
+
+### Simulated Consumer PC Caps (Recommended Tiers >= 33 t/s, >= 92% VRAM+RAM Expert Residency)
+
+| Target Profile* | Recommended Tier | Resident Experts (VRAM + RAM) | 4K Prefill (t/s) | Decode T=0.7 / T=0.0 (t/s) | Peak VRAM / WS |
+| --- | --- | --- | ---: | ---: | ---: |
+| Sim 32G+16G | `K192-IQ4_XS` | 7.7 + 13.8 GiB (`res20k`) / 5.1 + 18.9 GiB (`grow`) | 1,550.0 | 43.9–47.2 / 57.2–62.9 | 14.6–15.2 / 20.4–21.7 GiB |
+| Sim 32G+12G | `K192-IQ3_S` | 4.46 + 14.01 GiB (92.4%) | 1,593.8 | 43.1 / 53.2 | 11.9 / 20.8 GiB |
+| Sim 32G+8G | `K128-IQ4_XS` | 0.89 + 13.99 GiB (97.7%) | 996.7 | 33.5 / 40.7 | 8.4 / 18.8 GiB |
+| Sim 24G+8G (clean) | `K128-IQ3_S` | 0.95 + 11.36 GiB (92.3%) | 1,414.1 | 33.0 / 42.6 | 8.5 / 16.7 GiB |
+
+\* Simulated memory caps run on an RTX 5070 Ti (16 GB) + 47 GB RAM host via `--vram-reserve-mib` and `--ram-keep-gib`; actual older 8–12 GB GPUs scale down with lower VRAM/PCIe bandwidth. Spilling >= 4 GiB of cold experts to NVMe (e.g., fitting 20 GiB `K192-IQ3_S` on 32G+8G at 16.9–19.9 t/s, or running 24G+8G with only 8.5 GiB free RAM at 16.3–18.5 t/s) halves decode speed and is not recommended.
 
 ## 5. Reproduction Commands
 
