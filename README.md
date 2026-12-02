@@ -1,6 +1,6 @@
 # Qwen3.8-Flash-Next-ZH-Writing-RP
 
-> [English Technical Overview (README_EN.md)](README_EN.md) | [盲评报告 (ZH)](docs/BENCHMARK_REPORT_ZH.md) | [Blind Benchmark Report (EN)](docs/BENCHMARK_REPORT.md)
+> [V2 中文均衡轨（32G/48G/64G 推荐）](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2) | [V2 英文轨 (EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2) | [HF 系列合集](https://huggingface.co/collections/FangZhangTNS/qwen38-flash-next-reap-pruned-writing-and-rp-6b10982e97635bffcb628d09) | [English Technical Overview (README_EN.md)](README_EN.md) | [盲评报告 (ZH)](docs/BENCHMARK_REPORT_ZH.md)
 
 面向 **Qwen3.8-Flash-Next**（48 层，每层 512 路由专家 -> 剪枝至 192 或 128 专家，top-10 不变；底座为 `Qwen/Qwen3.8-Flash-Next` 叠加 `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2` 96 个非专家张量补丁）的零训练 MoE 专家剪枝与量化工具链。
 
@@ -28,8 +28,8 @@
    - 补充：如果我机器有 64G+ 内存、大显存或 Mac 统一内存，也告知我这套标准 GGUF 可以直接用 llama.cpp / LM Studio / koboldcpp 加载（附仓库 templates/chat_template.jinja）。
 4. 列出以下全部三个渠道的直链和对应 SHA-256 校验值（明确提醒：国内用户优先走国内直连/镜像站，首选魔搭 ModelScope，次选 HF-Mirror，免梯子且不消耗代理流量；仅海外网络或大流量代理再选 Hugging Face 官方源），然后给我提供两个明确选项并等我确认（大文件约 42–53 GiB，未经确认不要直接开下）：
    - 魔搭 ModelScope（国内首选，免梯子直连）：https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF
-   - HF-Mirror 国内镜像（国内次选，免梯子）：https://hf-mirror.com/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF
-   - Hugging Face 官方源（海外或大流量代理）：https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF
+   - HF-Mirror 国内镜像（国内次选，免梯子）：https://hf-mirror.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF
+   - Hugging Face 官方源（海外或大流量代理）：https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF
    - **选项 1（强烈优先推荐：我自己下载）**：我用上面的直链（国内优先魔搭或 HF-Mirror）通过 IDM / Motrix / 迅雷 / 浏览器自行下载到 NVMe 固态硬盘（避免桌面助手对话超时），下完把文件路径发给你，你负责 SHA-256 校验与后续部署。
    - **选项 2（你帮我直接多并发下载）**：先核对目标 NVMe 盘剩余空间 ≥ 110 GiB（为分片合并留余量）；国内网络默认从魔搭或 HF-Mirror 下载，不走代理硬拉 HF；严禁对 40+ GB 模型使用单线程 curl / Invoke-WebRequest / wget，请按以下优先级实现多并发断点续传下载：
      (a) 优先检测并使用已安装的 aria2c（aria2c -x 16 -s 16 -k 1M -c）或 IDM；若未安装且征得我同意，可装 aria2c（Windows 用 winget install aria2.aria2，macOS 用 brew install aria2，Linux 用 apt install aria2）；
@@ -67,16 +67,16 @@ V1 使用 **86.6% 中文文学/RP 思考链（CoT）+ 13.4% 双语理工/百科 
 
 ## 全部 6 个模型仓库（魔搭国内直连 + Hugging Face 双端同步）
 
-全部权重在 **魔搭社区（`FangZhangTNS`，国内满速免梯子）** 与 **Hugging Face（`FangZhang5959`）** 同步分发：
+全部权重在 **魔搭社区（`FangZhangTNS`，国内满速免梯子）** 与 **Hugging Face（`FangZhangTNS`）** 同步分发：
 
 | 仓库名 | 格式 | 适用平台与体积 | 魔搭 ModelScope（国内优先） | Hugging Face / 镜像 |
 | --- | --- | --- | --- | --- |
-| `Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF` | GGUF（4 档 + `mmproj` + `STRP`） | 家用机 Strata / `llama.cpp` | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF) | [HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF) / [镜像](https://hf-mirror.com/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF) |
-| `Qwen3.8-Flash-Next-ZH-Writing-RP-K192-NVFP4` | Safetensors `W4A16_NVFP4` + `PLE NVFP4` | `vllm==0.34.0`（60.58 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-NVFP4) | [HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-NVFP4) |
-| `Qwen3.8-Flash-Next-ZH-Writing-RP-K192-W3A16` | Safetensors `W3A16` Humming + `PLE NVFP4` | `vllm==0.34.0`（53.98 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-W3A16) | [HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-W3A16) |
-| `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-NVFP4` | Safetensors `W4A16_NVFP4` + `PLE NVFP4` | `vllm==0.34.0`（52.65 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-NVFP4) | [HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-NVFP4) |
-| `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-W3A16` | Safetensors `W3A16` Humming + `PLE NVFP4` | `vllm==0.34.0`（48.25 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-W3A16) | [HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-W3A16) |
-| `Qwen3.8-Flash-Next-MTP512-BF16` | Safetensors 纯 BF16 独立 MTP 512 | `vllm==0.34.0` 零补丁草稿（7.25 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-MTP512-BF16) | [HF](https://huggingface.co/FangZhang5959/Qwen3.8-Flash-Next-MTP512-BF16) |
+| `Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF` | GGUF（4 档 + `mmproj` + `STRP`） | 家用机 Strata / `llama.cpp` | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF) | [HF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF) / [镜像](https://hf-mirror.com/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-GGUF) |
+| `Qwen3.8-Flash-Next-ZH-Writing-RP-K192-NVFP4` | Safetensors `W4A16_NVFP4` + `PLE NVFP4` | `vllm==0.34.0`（60.58 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-NVFP4) | [HF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-NVFP4) |
+| `Qwen3.8-Flash-Next-ZH-Writing-RP-K192-W3A16` | Safetensors `W3A16` Humming + `PLE NVFP4` | `vllm==0.34.0`（53.98 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-W3A16) | [HF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K192-W3A16) |
+| `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-NVFP4` | Safetensors `W4A16_NVFP4` + `PLE NVFP4` | `vllm==0.34.0`（52.65 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-NVFP4) | [HF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-NVFP4) |
+| `Qwen3.8-Flash-Next-ZH-Writing-RP-K128-W3A16` | Safetensors `W3A16` Humming + `PLE NVFP4` | `vllm==0.34.0`（48.25 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-W3A16) | [HF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-ZH-Writing-RP-K128-W3A16) |
+| `Qwen3.8-Flash-Next-MTP512-BF16` | Safetensors 纯 BF16 独立 MTP 512 | `vllm==0.34.0` 零补丁草稿（7.25 GiB） | [魔搭](https://modelscope.cn/models/FangZhangTNS/Qwen3.8-Flash-Next-MTP512-BF16) | [HF](https://huggingface.co/FangZhangTNS/Qwen3.8-Flash-Next-MTP512-BF16) |
 
 ### GGUF 四档硬件选型表
 
