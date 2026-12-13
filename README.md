@@ -2,6 +2,8 @@
 
 > [V2 中文均衡轨（32G/48G/64G 推荐）](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-ZH-Writing-RP-V2) | [V2 英文轨 (EN)](https://github.com/FangZhangTNS/Qwen3.8-Flash-Next-REAP-Pruned-Abliterated-EN-Writing-RP-V2) | [HF 系列合集](https://huggingface.co/collections/FangZhangTNS/qwen38-flash-next-reap-pruned-writing-and-rp-6b10982e97635bffcb628d09) | [English Technical Overview (README_EN.md)](README_EN.md) | [盲评报告 (ZH)](docs/BENCHMARK_REPORT_ZH.md)
 
+> **16G/24G/32G + 8G 显存家用游戏主机新作**：同系列 [Qwen4-35B-A3B-k160 中文写作与角色扮演剪枝版](https://github.com/FangZhangTNS/Qwen4-35B-A3B-Pruned-Abliterated-ZH-Writing-RP)（核心仅 11.64 / 14.08 GiB，262K/512K + DFlash2 严格 0 专家落盘实测 90–105 tok/s，Apache-2.0）。
+
 面向 **Qwen3.8-Flash-Next**（48 层，每层 512 路由专家 -> 剪枝至 192 或 128 专家，top-10 不变；底座为 `Qwen/Qwen3.8-Flash-Next` 叠加 `huihui-ai/Huihui-Qwen3.8-Flash-Next-abliterated-v2` 96 个非专家张量补丁）的零训练 MoE 专家剪枝与量化工具链。
 
 **V1 版本（`ZH-Writing-RP`）**是专为**中文文学写作与中文角色扮演（酒馆 RP）**打造的垂直领域剪枝版，目标是让普通 **24G–32G 内存 + 8G–16G 显存** 的家用机和游戏本无需加内存、无需换显卡，即可在 262K 超长上下文中本地离线流畅运行 3-bit / 4-bit 高精度大模型（零 API 费用）；同时提供面向多卡 `vllm==0.34.0` 服务器的 4 档校准量化 Safetensors 与零补丁独立 512 专家 MTP 包。
